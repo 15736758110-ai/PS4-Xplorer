@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -82,6 +82,10 @@ public class Controlador : MonoBehaviour {
     string CadenaCopiando = "Copying...";
     string CadenaNoHasCopiado = "You have not cut or copied anything to paste";
     string CadenaErrorCrearCarpeta = "The folder that you try to create already exists";
+    string CadenaNuevaCarpeta = "New folder";
+    string CadenaError = "Error ";
+    string CadenaFTPActivo = "FTP is Active - I.P: ";
+    string CadenaFullRW = "Full R/W Permisions in systems folders (dangerous, be careful !)";
         
     public void Awake()
     {
@@ -148,6 +152,11 @@ public class Controlador : MonoBehaviour {
                 CadenaMoviendo = "移动...";
                 CadenaCopiando = "复制...";
                 CadenaNoHasCopiado = "您没有剪切或复制任何要粘贴的内容";
+                CadenaErrorCrearCarpeta = "要创建的文件夹已存在";
+                CadenaNuevaCarpeta = "新建文件夹";
+                CadenaError = "错误：";
+                CadenaFTPActivo = "FTP 已启用 - 地址: ";
+                CadenaFullRW = "已开放系统文件夹全盘读写权限（危险，请谨慎操作！）";
                 textoOptions.text = "OPTIONS\n说明";
                 break;
             case SystemLanguage.Arabic:
@@ -176,8 +185,9 @@ public class Controlador : MonoBehaviour {
         CrearDirectorio();
 		
 		#region << PS4 Tools >>
+		
 
-	
+		
 
 		//Testing PS4 Tools here I will ask Lappy to test it for me in full for now just testing on windows
 		#region << PKG Handeling >>
@@ -203,23 +213,23 @@ public class Controlador : MonoBehaviour {
 		#region << GP File Handeling >>
 		try{
 			//PS4 GP4 File Testing
-		PS4_Tools.PKG.SceneRelated.GP4.Psproject project =   PS4_Tools.PKG.SceneRelated.GP4.ReadGP4(@"C:\Users\3deEchelon\Documents\Sony\Crash Bandcioot Twinsanity.gp4");
-		if(project.Fmt != "gp4")
-		{
-			//MessageBox.Show("This is not a valid PS4 Project");
-			//show some sort of messagebox
-			return;
-		}
+			PS4_Tools.PKG.SceneRelated.GP4.Psproject project =   PS4_Tools.PKG.SceneRelated.GP4.ReadGP4(@"C:\Users\3deEchelon\Documents\Sony\Crash Bandcioot Twinsanity.gp4");
+			if(project.Fmt != "gp4")
+			{
+				//MessageBox.Show("This is not a valid PS4 Project");
+				//show some sort of messagebox
+				return;
+			}
 
-		//lets read the pkg content info 
-		if(project.Volume.Package.Passcode.Length != 32)
-		{
-			//MessageBox.Show("Passcode Lentgh is not valid");
-		}
+			//lets read the pkg content info 
+			if(project.Volume.Package.Passcode.Length != 32)
+			{
+				//MessageBox.Show("Passcode Lentgh is not valid");
+			}
 
-		//to save a gp4 
+			//to save a gp4 
 
-		//PS4_Tools.PKG.SceneRelated.GP4.SaveGP4(@"C:\Users\3deEchelon\Documents\Sony\tempworking.gp4", project);
+			//PS4_Tools.PKG.SceneRelated.GP4.SaveGP4(@"C:\Users\3deEchelon\Documents\Sony\tempworking.gp4", project);
 		}
 		catch(Exception ex)
 		{
@@ -579,12 +589,12 @@ public class Controlador : MonoBehaviour {
             try
             {
                 LOG = "";
-				
+					
 				#region << Check what file type for the ps4 this is >>
 
-				var ps4filetype = PS4_Tools.Tools.Get_PS4_File_Type(camino);
+					var ps4filetype = PS4_Tools.Tools.Get_PS4_File_Type(camino);
 
-				#endregion << Check What file type for the ps4 this is >>
+					#endregion << Check What file type for the ps4 this is >>
 
                 if (!EnOpciones && !Pegando && !EnEditorTexto && !EnTeclado && !EnImagen)
                 {
@@ -626,7 +636,7 @@ public class Controlador : MonoBehaviour {
             }
             catch (System.Exception ex)
             {
-                LOG = "Error " + ex.Message;
+                LOG = CadenaError + ex.Message;
             }
         }
 
@@ -880,7 +890,7 @@ public class Controlador : MonoBehaviour {
 
         EsNuevaCarpeta = true;
         EnTeclado = true;
-        PanelTeclado.GetComponentInChildren<InputField>().text = "New folder";
+        PanelTeclado.GetComponentInChildren<InputField>().text = CadenaNuevaCarpeta;
         PanelTeclado.gameObject.SetActive(true);
     }
 
@@ -908,7 +918,7 @@ public class Controlador : MonoBehaviour {
         }
         catch (System.Exception ex)
         {
-            LOG = "Error " + ex.Message;
+            LOG = CadenaError + ex.Message;
             Pegando = false;
             SistemaSonidos.instancia.PlayError();
         }
@@ -999,7 +1009,7 @@ public class Controlador : MonoBehaviour {
             }
             catch (System.Exception ex)
             {
-                LOG = "Error " + ex.Message;
+                LOG = CadenaError + ex.Message;
                 CantArchivos = 0;
                 Pegando = false;
                 SistemaSonidos.instancia.PlayError();
@@ -1019,7 +1029,7 @@ public class Controlador : MonoBehaviour {
             }
             catch (System.Exception ex)
             {
-                LOG = "Error " + ex.Message;
+                LOG = CadenaError + ex.Message;
                 CantArchivos = 0;
                 Pegando = false;
                 SistemaSonidos.instancia.PlayError();
@@ -1061,7 +1071,7 @@ public class Controlador : MonoBehaviour {
                 }
                 catch (System.Exception ex)
                 {
-                    LOG = "Error " + ex.Message;
+                    LOG = CadenaError + ex.Message;
                     CantArchivos = 0;
                     Pegando = false;
                     SistemaSonidos.instancia.PlayError();
@@ -1098,7 +1108,7 @@ public class Controlador : MonoBehaviour {
                 }
                 catch (System.Exception ex)
                 {
-                    LOG = "Error " + ex.Message;
+                    LOG = CadenaError + ex.Message;
                     CantArchivos = 0;
                     Pegando = false;
                     SistemaSonidos.instancia.PlayError();
@@ -1156,7 +1166,7 @@ public class Controlador : MonoBehaviour {
         }
         catch (System.Exception ex)
         {
-            LOG = "Error " + ex.Message;
+            LOG = CadenaError + ex.Message;
             SistemaSonidos.instancia.PlayError();
         }
 
@@ -1185,7 +1195,7 @@ public class Controlador : MonoBehaviour {
                 }
                 catch (System.Exception ex)
                 {
-                    LOG = "Error " + ex.Message;
+                    LOG = CadenaError + ex.Message;
                     SistemaSonidos.instancia.PlayError();
                 }
 
@@ -1213,7 +1223,7 @@ public class Controlador : MonoBehaviour {
             }
             catch (System.Exception ex)
             {
-                LOG = "Error " + ex.Message;
+                LOG = CadenaError + ex.Message;
                 SistemaSonidos.instancia.PlayError();
             }
         }
@@ -1382,11 +1392,11 @@ public class Controlador : MonoBehaviour {
                 FtpActivado = true;
             }
 
-            LOG = "FTP is Active - I.P: " + Network.player.ipAddress + ", Port: 21";
+            LOG = CadenaFTPActivo + Network.player.ipAddress + ", Port: 21";
         }
         catch (System.Exception ex)
         {
-            LOG = "Error " + ex.Message;
+            LOG = CadenaError + ex.Message;
             SistemaSonidos.instancia.PlayError();
         }
     }
@@ -1401,11 +1411,11 @@ public class Controlador : MonoBehaviour {
                 FullRwActivado = true;
             }
 
-            LOG = "Full R/W Permisions in systems folders (dangerous, be careful !)";
+            LOG = CadenaFullRW;
         }
         catch (System.Exception ex)
         {
-            LOG = "Error " + ex.Message;
+            LOG = CadenaError + ex.Message;
             SistemaSonidos.instancia.PlayError();
         }
     }
